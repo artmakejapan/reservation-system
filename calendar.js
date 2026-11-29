@@ -223,9 +223,31 @@ async function loadInitialData() {
             const span = document.createElement("span");
             span.textContent = item.name;
 
-            label.appendChild(checkbox);
+                        label.appendChild(checkbox);
             label.appendChild(span);
             options.appendChild(label);
+
+            // モニター価格のメニューだけ、すぐ下に条件を付ける
+            // （選んだときだけCSSで表示される）
+            if (item.name.includes("モニター価格")) {
+
+                const notice = document.createElement("div");
+                notice.className = "menu-monitor-notice";
+
+                notice.innerHTML = `
+                    <details open>
+                        <summary>モニター価格の適用条件</summary>
+                        <ul>
+                            <li>☑ 公式LINEのお友だち追加</li>
+                            <li>☑ お顔全体の症例写真・動画の撮影および使用許可（マスク着用可）</li>
+                            <li>☑ Instagramのフォロー（アカウントをお持ちでない方はご相談ください）</li>
+                        </ul>
+                    </details>
+                `;
+
+                options.appendChild(notice);
+
+            }
         });
 
         toggle.addEventListener("click", () => {

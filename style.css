@@ -1753,18 +1753,23 @@ opacity: 1;
 }
 
 /* ================================
-   モニター価格の適用条件
+   モニター価格の適用条件（メニューのすぐ下）
 ================================ */
 
-.monitor-notice {
-    margin-top: 12px;
+.menu-monitor-notice {
+    display: none;
     background: #FFF9F0;
     border: 1px solid #E5D8CB;
     border-radius: 10px;
     overflow: hidden;
 }
 
-.monitor-notice summary {
+/* すぐ上のメニューにチェックが入っているときだけ表示 */
+.menu-item:has(input:checked) + .menu-monitor-notice {
+    display: block;
+}
+
+.menu-monitor-notice summary {
     padding: 12px 14px;
     color: #8B735F;
     font-size: 14px;
@@ -1772,12 +1777,12 @@ opacity: 1;
     cursor: pointer;
 }
 
-.monitor-notice-list {
+.menu-monitor-notice ul {
     list-style: none;
     padding: 0 14px 14px;
 }
 
-.monitor-notice-list li {
+.menu-monitor-notice li {
     color: #4A403A;
     font-size: 13px;
     line-height: 1.7;
