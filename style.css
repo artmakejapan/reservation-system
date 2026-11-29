@@ -813,35 +813,29 @@ textarea{
 
 /* =========================
    メニュー別カラー・枠線
-   既存の背景色を維持し、枠線も同系色に統一
+   名前の一部で判定（メニュー名を変えても色が外れない）
 ========================= */
 
 /* 眉 → 薄いひまわり色 */
-.menu-item:has(input[value="眉"]),
-.menu-item:has(input[value="眉＋リップセット"]){
+.menu-item:has(input[value*="眉"]){
     background:#F8E8A8;
     border-color:#D9BD58;
 }
 
 /* リップ → 薄いピンク */
-.menu-item:has(input[value="リップ"]),
-.menu-item:has(input[value="リップ2回セット"]) {
+.menu-item:has(input[value*="リップ"]){
     background:#F6D9DC;
     border-color:#D9A5AC;
 }
 
 /* アイライン → 薄い空色 */
-.menu-item:has(input[value="アイライン上"]),
-.menu-item:has(input[value="アイライン下"]),
-.menu-item:has(input[value="アイライン上下セット"]) {
+.menu-item:has(input[value*="アイライン"]){
     background:#DCEBF2;
     border-color:#A8C8D8;
 }
 
 /* ヘアライン → 薄い葉っぱ色 */
-.menu-item:has(input[value="ヘアライン（M字 or 分け目）"]),
-.menu-item:has(input[value="ヘアライン（M字・分け目）"]),
-.menu-item:has(input[value="ヘアライン全体"]) {
+.menu-item:has(input[value*="ヘアライン"]){
     background:#DDE8D2;
     border-color:#AFC49E;
 }
