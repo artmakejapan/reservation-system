@@ -126,11 +126,38 @@ visitRadios.forEach(radio => {
 const selectedMenuNames =
     document.getElementById("selectedMenuNames");
 
+// モニター価格の条件表示
+const monitorNotice =
+    document.getElementById("monitorNotice");
+
+function updateMonitorNotice(checkedMenus) {
+
+    if (!monitorNotice) return;
+
+    // 名前に「モニター価格」を含むメニューが選ばれているか
+    const hasMonitor = checkedMenus.some(item =>
+        item.value.includes("モニター価格")
+    );
+
+    const wasHidden = monitorNotice.style.display === "none";
+
+    monitorNotice.style.display = hasMonitor ? "block" : "none";
+
+    // 出てきた瞬間は、条件を開いた状態にする
+    if (hasMonitor && wasHidden) {
+        const details = monitorNotice.querySelector("details");
+        if (details) details.open = true;
+    }
+
+}
+
 function updateSelectedMenuDisplay() {
 
     const checkedMenus = [
         ...document.querySelectorAll('input[name="menu"]:checked')
     ];
+
+    updateMonitorNotice(checkedMenus);
 
     if (!selectedMenuNames) return;
 
