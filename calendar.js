@@ -239,7 +239,7 @@ async function loadInitialData() {
                         <summary>モニター価格の適用条件</summary>
                         <ul>
                             <li>✅ 公式LINEのお友だち追加</li>
-                            <li>✅ お顔全体の症例写真・動画の撮影および使用許可（マスク着用可）</li>
+                            <li>✅ お顔全体の症例写真・動画の撮影および使用許可（マスク可）</li>
                             <li>✅ Instagramのフォロー（アカウントをお持ちでない方はご相談ください）</li>
                         </ul>
                     </details>
