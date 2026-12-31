@@ -204,6 +204,8 @@ updateSelectedMenuDisplay();
 
     nextButton.addEventListener("click", () => {
 
+    return;
+
         const checkedMenus =
             document.querySelectorAll('input[name="menu"]:checked');
 
